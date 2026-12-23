@@ -13,7 +13,8 @@ esp_console_repl_t * repl = NULL;
 
 #if defined(CONFIG_ESP_CONSOLE_UART_DEFAULT) \
   || defined(CONFIG_ESP_CONSOLE_UART_CUSTOM) \
-  || defined(CONFIG_ESP_CONSOLE_USB_CDC)
+  || defined(CONFIG_ESP_CONSOLE_USB_CDC) \
+  || defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG)
 
 static int console_cmd_restart(int argc, char ** argv) {
   ESP_LOGI("console.c", "Executing exp_restart()...");
@@ -225,6 +226,9 @@ void console_init(void)
 #elif defined(CONFIG_ESP_CONSOLE_USB_CDC)
   esp_console_dev_usb_cdc_config_t hw_config = ESP_CONSOLE_DEV_CDC_CONFIG_DEFAULT();
   ESP_ERROR_CHECK(esp_console_new_repl_usb_cdc(&hw_config, &repl_config, &repl));
+#elif defined(CONFIG_ESP_CONSOLE_USB_SERIAL_JTAG)
+  esp_console_dev_usb_serial_jtag_config_t hw_config = ESP_CONSOLE_DEV_USB_SERIAL_JTAG_CONFIG_DEFAULT();
+  ESP_ERROR_CHECK(esp_console_new_repl_usb_serial_jtag(&hw_config, &repl_config, &repl));
 #else
   /* We should normally not get here, unless we messed up the other ifdef above. */
 #error "Unsupported console type"
